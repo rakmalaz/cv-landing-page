@@ -22,6 +22,9 @@
     .card a { color: #0a8fb5; }
     form { display: flex; flex-direction: column; gap: 10px; max-width: 400px; }
     input, textarea { padding: 8px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; }
+    .kontak-link { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .btn-link { display: inline-block; padding: 8px 16px; border-radius: 6px; background: #0a8fb5; color: #fff; text-decoration: none; }
+    .btn-link:hover { opacity: .85; }
     #pesan { margin-top: 10px; font-weight: bold; }
   </style>
 </head>
@@ -63,6 +66,12 @@
   <!-- Section 4: Kontak -->
   <section id="kontak">
     <h2>Kontak</h2>
+
+    <div class="kontak-link">
+      <a class="btn-link" href="mailto:rayhan4kmal@gmail.com">Kirim Email</a>
+      <a class="btn-link" href="https://www.linkedin.com/in/rayhan-akmal-azhari-11b7b3370" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
     <form id="formKontak">
       <input type="text" id="nama" placeholder="Nama Anda" required>
       <textarea id="isi" rows="4" placeholder="Pesan Anda" required></textarea>
@@ -72,22 +81,17 @@
   </section>
 
   <script>
-   // Data project: array of objects
+    // Data project: array of objects
     const projects = [
       {
-        judul: "CV Landing Page",
-        tech: "HTML, CSS, JavaScript",
-        link: "github.com/username-kamu/cv-landing-page"
+        judul: "FastCanteen: Aplikasi Pre-Order Makanan & Minuman Kantin Kampus",
+        tech: "Node.js, React Native (Expo), JavaScript/TypeScript, REST API, SQL",
+        link: "https://github.com/rakmalaz/FastCanteen"
       },
       {
-        judul: "FastCanteen Backend",
-        tech: "Node.js, MySQL, REST API",
-        link: "github.com/username-kamu/fastcanteen"
-      },
-      {
-        judul: "Sistem Pembayaran & Registrasi",
-        tech: "PHP, CodeIgniter 4, MySQL",
-        link: "github.com/username-kamu/sistem-pembayaran"
+        judul: "Sistem Pembayaran & Registrasi Ma'had Al-Jami'ah",
+        tech: "PHP, CodeIgniter 4, JavaScript, HTML/CSS, SQL, Payment Gateway DOKU",
+        link: "https://github.com/rakmalaz/pembayaran-mahad"
       }
     ];
 
@@ -97,7 +101,7 @@
         <div class="card">
           <h3>${project.judul}</h3>
           <p>${project.tech}</p>
-          <a href="https://${project.link}" target="_blank">Lihat project</a>
+          <a href="${project.link}" target="_blank" rel="noopener">Lihat project</a>
         </div>
       `;
     }
