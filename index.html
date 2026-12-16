@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV Rayhan Akmal Azhari</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #222; background: #fff; }
+    body.dark { background: #1a1a2e; color: #eee; }
+    header, section { max-width: 900px; margin: 0 auto; padding: 32px 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 1.8rem; }
+    h2 { margin-bottom: 16px; color: #0a8fb5; }
+    button { padding: 8px 16px; border: none; border-radius: 6px; background: #0a8fb5; color: #fff; cursor: pointer; font-size: 1rem; }
+    button:hover { opacity: .85; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+    .skills li { background: #e6f4f9; color: #064e63; padding: 6px 12px; border-radius: 20px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { border: 1px solid #ccc; border-radius: 8px; padding: 16px; }
+    .card h3 { margin-bottom: 6px; }
+    .card a { color: #0a8fb5; }
+    form { display: flex; flex-direction: column; gap: 10px; max-width: 400px; }
+    input, textarea { padding: 8px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; }
+    #pesan { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Rayhan Akmal Azhari</h1>
+    <button id="toggleTema">Mode Gelap</button>
+  </header>
+
+  <!-- Section 1: Tentang -->
+  <section id="tentang">
+    <h2>Tentang Saya</h2>
+    <p>Mahasiswa Sistem Informasi semester 3 dengan ketertarikan kuat pada frontend development dan pengalaman pengguna (UX). Saya terbiasa mengeksplorasi tata letak responsif, komponen interaktif, dan integrasi data di sisi antarmuka. Ke depannya, saya ingin terus memperdalam ekosistem web modern agar siap berkontribusi dalam proyek tim.</p>
+  </section>
+
+  <!-- Section 2: Skill -->
+  <section id="skill">
+    <h2>Skill</h2>
+    <ul class="skills">
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>PHP &amp; CodeIgniter 4</li>
+      <li>Node.js</li>
+      <li>MySQL</li>
+      <li>PostgreSQL</li>
+      <li>Git &amp; GitHub</li>
+      <li>UI/UX &amp; Figma</li>
+    </ul>
+  </section>
+
+  <!-- Section 3: Project (diisi oleh JavaScript) -->
+  <section id="project">
+    <h2>Project</h2>
+    <div class="cards" id="projects"></div>
+  </section>
+
+  <!-- Section 4: Kontak -->
+  <section id="kontak">
+    <h2>Kontak</h2>
+    <form id="formKontak">
+      <input type="text" id="nama" placeholder="Nama Anda" required>
+      <textarea id="isi" rows="4" placeholder="Pesan Anda" required></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+    <p id="pesan"></p>
+  </section>
+
+  <script>
+   // Data project: array of objects
+    const projects = [
+      {
+        judul: "CV Landing Page",
+        tech: "HTML, CSS, JavaScript",
+        link: "github.com/username-kamu/cv-landing-page"
+      },
+      {
+        judul: "FastCanteen Backend",
+        tech: "Node.js, MySQL, REST API",
+        link: "github.com/username-kamu/fastcanteen"
+      },
+      {
+        judul: "Sistem Pembayaran & Registrasi",
+        tech: "PHP, CodeIgniter 4, MySQL",
+        link: "github.com/username-kamu/sistem-pembayaran"
+      }
+    ];
+
+    // Satu fungsi untuk membuat satu kartu
+    function renderCard(project) {
+      return `
+        <div class="card">
+          <h3>${project.judul}</h3>
+          <p>${project.tech}</p>
+          <a href="https://${project.link}" target="_blank">Lihat project</a>
+        </div>
+      `;
+    }
+
+    document.getElementById("projects").innerHTML =
+      projects.map(renderCard).join("");
+
+    // Interaksi 1: tombol mode gelap
+    const tombol = document.getElementById("toggleTema");
+    tombol.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      tombol.textContent = document.body.classList.contains("dark")
+        ? "Mode Terang" : "Mode Gelap";
+    });
+
+    // Interaksi 2: form kontak
+    document.getElementById("formKontak").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("nama").value;
+      document.getElementById("pesan").textContent =
+        "Terima kasih, " + nama + "! Pesan Anda sudah diterima.";
+      e.target.reset();
+    });
+  </script>
+
+</body>
+</html>
